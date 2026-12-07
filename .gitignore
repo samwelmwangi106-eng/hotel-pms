@@ -8,9 +8,11 @@ venv/
 
 # Environment variables (never commit real secrets)
 .env
+.env.example
 .env.local
 .env.*.local
 **/.env
+
 **/.env.local
 
 # Build outputs

@@ -4,7 +4,9 @@
  * All credentials are loaded strictly from environment variables (no hardcoded real passwords).
  */
 import 'dotenv/config';
-import { PrismaClient, Role } from '@prisma/client';
+import PrismaClientDefault from '@prisma/client';
+
+const { PrismaClient, Role } = PrismaClientDefault;
 import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
