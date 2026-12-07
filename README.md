@@ -1,8 +1,8 @@
 # Hotel PMS — Operations-First Property Management System
 
-A production-structured foundation for an **operations-first internal Hotel Property Management System (PMS)** built for hotel staff (Super Admins, Managers, Receptionists, Housekeepers, and Accountants).
+A production-structured foundation for an **operations-first internal Hotel Property Management System (PMS)** built in **JavaScript (`.js` / `.jsx`)** for hotel staff (Super Admins, Managers, Receptionists, Housekeepers, and Accountants).
 
-> **Scope note:** This Phase 1 foundation establishes architecture, PostgreSQL/Prisma schema & migrations, JWT + database-backed refresh token authentication, RBAC, audit logging, reusable frontend UI components, protected staff routing, and Docker packaging. Detailed business modules (reservations, room rack, folios) will be built on top of this foundation.
+> **Scope note:** This Phase 1 foundation establishes architecture, PostgreSQL/Prisma schema & migrations, JWT + database-backed refresh token authentication, RBAC, audit logging, reusable React UI components, protected staff routing, and Docker packaging. Detailed business modules (reservations, room rack, folios) will be built on top of this foundation.
 
 ---
 
@@ -10,8 +10,8 @@ A production-structured foundation for an **operations-first internal Hotel Prop
 
 ```text
 hotel-pms/
-  frontend/           # React + Vite + TypeScript + Tailwind CSS staff console
-  backend/            # Node.js + Express + TypeScript + Prisma API
+  frontend/           # React + Vite + JavaScript (.jsx) + Tailwind CSS staff console
+  backend/            # Node.js (ESM) + Express + JavaScript (.js) + Prisma API
   python-service/     # Optional FastAPI service (prepared for future analytics)
   docker-compose.yml  # Container orchestration for backend, frontend, and optional python-service
   .env.example        # Environment variable template (copy to .env, never commit .env)
@@ -22,8 +22,8 @@ hotel-pms/
 
 ## Architecture & Tech Stack
 
-- **Frontend:** React 19, Vite, TypeScript, Tailwind CSS v4, React Router, Lucide icons
-- **Backend:** Node.js, Express 5, TypeScript, Zod, bcryptjs, jsonwebtoken, Helmet, Morgan, express-rate-limit
+- **Frontend:** React 19 (`.jsx` / `.js`), Vite, Tailwind CSS v4, React Router, Lucide icons
+- **Backend:** Node.js (ESM `.js`), Express 5, Zod, bcryptjs, jsonwebtoken, Helmet, Morgan, express-rate-limit
 - **ORM & Database:** Prisma ORM (`6.x`) with **Neon PostgreSQL**
   - `DATABASE_URL`: Pooled Neon connection string used by the running backend
   - `DIRECT_DATABASE_URL`: Direct Neon connection string used by Prisma migrations & CLI
@@ -40,7 +40,7 @@ hotel-pms/
 
 ## 1. Environment Setup
 
-1. Copy `.env.example` to `.env` in the repository root (and optionally symlink or copy to `backend/.env` if running backend CLI commands directly from `backend/`):
+1. Copy `.env.example` to `.env` in the repository root (and optionally copy to `backend/.env` if running backend CLI commands directly from `backend/`):
 
    ```bash
    cp .env.example .env
@@ -123,17 +123,15 @@ Health check: `GET http://localhost:8000/health`.
 
 ---
 
-## 4. Running Tests & Type Checks
+## 4. Running Tests & Production Build
 
 ```bash
-# Backend unit tests (Vitest) & TypeScript check
+# Backend unit tests (Vitest)
 cd backend
-npm run typecheck
 npm test
 
-# Frontend TypeScript check & production build
+# Frontend production build
 cd frontend
-npm run typecheck
 npm run build
 ```
 
@@ -182,7 +180,7 @@ docker compose --profile python down
 ## Next Steps
 
 1. **Provision Neon PostgreSQL** and configure `DATABASE_URL` + `DIRECT_DATABASE_URL` in `.env`, then run `npm run prisma:migrate:deploy` and `npm run prisma:seed`.
-2. **Build User Management UI** inside `UsersPage` wired to `GET /api/users`, `POST /api/auth/register`, `PATCH /api/users/:id/role`, and `PATCH /api/users/:id/status`.
+2. **Build User Management UI** inside `UsersPage.jsx` wired to `GET /api/users`, `POST /api/auth/register`, `PATCH /api/users/:id/role`, and `PATCH /api/users/:id/status`.
 3. **Model Core Hotel Domain in Prisma**: `RoomType`, `Room`, `Guest`, `Reservation`, `Stay`, `Folio`, `FolioCharge`, `Payment`, and `HousekeepingTask`.
 4. **Implement Front Desk & Housekeeping Workflows**: Check-in/check-out transitions, room status board, and night audit batch posting.
 5. **Expand Testing**: Add integration tests against a test PostgreSQL database (Supertest) and frontend component/route tests (Vitest + Testing Library).
